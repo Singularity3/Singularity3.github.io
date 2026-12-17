@@ -131,3 +131,7 @@ th {
 .t-2 {
 	transform: translateY(-2px);
 }
+
+.hidden {
+	visibility: hidden;
+}

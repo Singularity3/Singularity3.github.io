@@ -44,7 +44,7 @@ var games = [
     {'number': 43, 'name': "Elfazar's Hat", 'docLink': "https://docs.google.com/document/d/1RK6UH8mte79lF7yobr9yvkdpMHINBRBRV3hjJVb4MIk/edit?tab=t.svy2u9f6xjbc", 'levels': 1, 'levelText': '6 LEVELS (1 per stage + cherry boss)', 'bosses': 5, 'bossesText': '9 BOSSES (Tree + Josie in Stage I, Tank + Nan Noon in Stage III, Necromancer + Grib + Elfazar in Stage IV, Zalfador in Stage V, Zalcore)', 'goldcherry': 1, 'gcText': "Beat Zalcore with no continues for Cherry", 'gift': 3, 'giftText': "Earn a life at the end of a stage by collecting tickets"},
     {'number': 44, 'name': 'Pilot Quest', 'docLink': "https://docs.google.com/document/d/1RK6UH8mte79lF7yobr9yvkdpMHINBRBRV3hjJVb4MIk/edit?tab=t.v5une3hppo7", 'levels': -2, 'levelText': '0 LEVELS', 'bosses': 3, 'bossesText': '6 BOSSES (Big Borlg, Unktomi, 3 Dungeon Bosses, Nozzlo)', 'goldcherry': 0, 'gcText': "Defeat Nozzlo and escape for Cherry (but probably never even attempt this)", 'gift': 2, 'giftText': "Defeat the Spider"},
     {'number': 45, 'name': 'Mini & Max', 'docLink': "https://docs.google.com/document/d/1RK6UH8mte79lF7yobr9yvkdpMHINBRBRV3hjJVb4MIk/edit?tab=t.4dzoenuxjg2", 'levels': -2, 'levelText': '0 LEVELS', 'bosses': 4, 'bossesText': '3 BOSSES (Water Bear, Cockroach, Gearface)', 'goldcherry': 1, 'gcText': "Defeat Gearface for Gold, give Pongo 1000 Shinies for Cherry", 'gift': 3, 'giftText': "Collect 100+ Shinies"},
-    {'number': 46, 'name': 'Combatants', 'docLink': "https://docs.google.com/document/d/1RK6UH8mte79lF7yobr9yvkdpMHINBRBRV3hjJVb4MIk/edit?tab=t.mrza1tvrx37u", 'levels': 2, 'levelText': '13 LEVELS (Nemuru’s way doesn’t count)', 'bosses': 0, 'bossesText': '1 BOSS (This is it!)', 'goldcherry': 0, 'gcText': "Complete This Is It! for Gold, all 12 missions for Cherry", 'gift': 1, 'giftText': "Slay a Spider"},
+    {'number': 46, 'name': 'Combatants', 'docLink': "https://docs.google.com/document/d/1RK6UH8mte79lF7yobr9yvkdpMHINBRBRV3hjJVb4MIk/edit?tab=t.mrza1tvrx37u", 'levels': 2, 'levelText': '13 LEVELS (Nemuru’s way doesn’t count)', 'bosses': -1, 'bossesText': '1 BOSS (This is it!)', 'goldcherry': 0, 'gcText': "Complete This Is It! for Gold, all 12 missions for Cherry", 'gift': 1, 'giftText': "Slay a Spider"},
     {'number': 47, 'name': 'Quibble Race', 'docLink': "https://docs.google.com/document/d/1RK6UH8mte79lF7yobr9yvkdpMHINBRBRV3hjJVb4MIk/edit?tab=t.jsgy0uy4djes", 'levels': -2, 'levelText': '0 LEVELS', 'bosses': -2, 'bossesText': '0 BOSSES', 'goldcherry': 5, 'gcText': "Have the most money after a 6 round game for Gold ($10,000+ for Cherry)", 'gift': 4, 'giftText': "Have your sponsored Quibble win a race"},
     {'number': 48, 'name': 'Seaside Drive', 'docLink': "https://docs.google.com/document/d/1RK6UH8mte79lF7yobr9yvkdpMHINBRBRV3hjJVb4MIk/edit?tab=t.rhoxzipdrd5k", 'levels': 1, 'levelText': '4 LEVELS (Stages)', 'bosses': 3, 'bossesText': '4 BOSSES (1 per stage)', 'goldcherry': 1, 'gcText': "Win with 300,000+ points for Cherry (must perfect Stage 3)", 'gift': 3, 'giftText': "Collect a coin from a bonus game (beat a stage deathless)"},
     {'number': 49, 'name': 'Campanella 3', 'docLink': "https://docs.google.com/document/d/1RK6UH8mte79lF7yobr9yvkdpMHINBRBRV3hjJVb4MIk/edit?tab=t.9yur4dkj6bcv", 'levels': 3, 'levelText': '20 LEVELS (4 waves per world)', 'bosses': 3, 'bossesText': '5 BOSSES (Galbrain, Robopoke, Joe Pulp, Eggsaber, Queen Zu)', 'goldcherry': 0, 'gcText': "Win with 1,500+ points for Cherry", 'gift': 3, 'giftText': "Earn a continue in the bonus game"},
@@ -61,6 +61,9 @@ const textReplace = {
     '-1': '>',
     '-2': '-'
 }
+
+var lastSort = 'number'
+var visibleSymbols = true
 
 function regenerate(){
     var baseTable = document.getElementById('games-info')
@@ -98,6 +101,8 @@ function regenerate(){
         levels.classList.add('icon')
         levels.classList.add('s'+games[i].levels)
         levelHelper.classList.add('t'+games[i].levels)
+        levelHelper.classList.add('sym')
+        if(!visibleSymbols) { levelHelper.classList.add('hidden') }
         levels.appendChild(levelHelper)
         outerLevels.appendChild(levels)
         row.appendChild(outerLevels)
@@ -111,6 +116,8 @@ function regenerate(){
         bosses.classList.add('icon')
         bosses.classList.add('s'+games[i].bosses)
         bossHelper.classList.add('t'+games[i].bosses)
+        bossHelper.classList.add('sym')
+        if(!visibleSymbols) { bossHelper.classList.add('hidden') }
         bosses.appendChild(bossHelper)
         outerBosses.appendChild(bosses)
         row.appendChild(outerBosses)
@@ -124,6 +131,8 @@ function regenerate(){
         goldcherry.classList.add('icon')
         goldcherry.classList.add('s'+games[i].goldcherry)
         gcHelper.classList.add('t'+games[i].goldcherry)
+        gcHelper.classList.add('sym')
+        if(!visibleSymbols) { gcHelper.classList.add('hidden') }
         goldcherry.appendChild(gcHelper)
         outerGC.appendChild(goldcherry)
         row.appendChild(outerGC)
@@ -137,6 +146,8 @@ function regenerate(){
         gift.classList.add('icon')
         gift.classList.add('s'+games[i].gift)
         giftHelper.classList.add('t'+games[i].gift)
+        giftHelper.classList.add('sym')
+        if(!visibleSymbols) { giftHelper.classList.add('hidden') }
         gift.appendChild(giftHelper)
         outerGift.appendChild(gift)
         row.appendChild(outerGift)
@@ -148,6 +159,13 @@ function regenerate(){
 }
 
 function sortGames(key, reversed) {
+    if (lastSort == key) {
+        reversed = !reversed
+        lastSort = 'reverse'
+    }
+    else {
+        lastSort = key
+    }
     if (key=='name') {
         games.sort((a, b) => a['name'].localeCompare(b['name']))
         if(reversed){games.reverse()}
@@ -162,6 +180,14 @@ function sortGames(key, reversed) {
     }
     console.log("sorted by " + key)
     regenerate()
+}
+
+function toggleSymbols() {
+    const symbols = document.querySelectorAll(".sym")
+    symbols.forEach((item) => {
+        item.classList.toggle("hidden")
+    })
+    visibleSymbols = !visibleSymbols
 }
 
 regenerate()
