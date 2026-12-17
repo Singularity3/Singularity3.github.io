@@ -91,37 +91,53 @@ function regenerate(){
 
         const outerLevels = document.createElement('td')
         const levels = document.createElement('div')
-        levels.innerText = textReplace[games[i].levels]
+        const levelHelper = document.createElement('div')
+        levelHelper.innerText = textReplace[games[i].levels]
         levels.title = games[i]?.levelText
         levels.classList.add('cell')
+        levels.classList.add('icon')
         levels.classList.add('s'+games[i].levels)
+        levelHelper.classList.add('t'+games[i].levels)
+        levels.appendChild(levelHelper)
         outerLevels.appendChild(levels)
         row.appendChild(outerLevels)
 
         const outerBosses = document.createElement('td')
         const bosses = document.createElement('div')
-        bosses.innerText = textReplace[games[i].bosses]
+        const bossHelper = document.createElement('div')
+        bossHelper.innerText = textReplace[games[i].bosses]
         bosses.title = games[i]?.bossesText
         bosses.classList.add('cell')
+        bosses.classList.add('icon')
         bosses.classList.add('s'+games[i].bosses)
+        bossHelper.classList.add('t'+games[i].bosses)
+        bosses.appendChild(bossHelper)
         outerBosses.appendChild(bosses)
         row.appendChild(outerBosses)
 
         const outerGC = document.createElement('td')
         const goldcherry = document.createElement('div')
-        goldcherry.innerText = textReplace[games[i].goldcherry]
+        const gcHelper = document.createElement('div')
+        gcHelper.innerText = textReplace[games[i].goldcherry]
         goldcherry.title = games[i]?.gcText
         goldcherry.classList.add('cell')
+        goldcherry.classList.add('icon')
         goldcherry.classList.add('s'+games[i].goldcherry)
+        gcHelper.classList.add('t'+games[i].goldcherry)
+        goldcherry.appendChild(gcHelper)
         outerGC.appendChild(goldcherry)
         row.appendChild(outerGC)
 
         const outerGift = document.createElement('td')
         const gift = document.createElement('div')
-        gift.innerText = textReplace[games[i].gift]
+        const giftHelper = document.createElement('div')
+        giftHelper.innerText = textReplace[games[i].gift]
         gift.title = games[i]?.giftText
         gift.classList.add('cell')
+        gift.classList.add('icon')
         gift.classList.add('s'+games[i].gift)
+        giftHelper.classList.add('t'+games[i].gift)
+        gift.appendChild(giftHelper)
         outerGift.appendChild(gift)
         row.appendChild(outerGift)
 
