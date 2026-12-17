@@ -1,5 +1,5 @@
 html {
-	background-color: #555;
+	background-color: #505058;
 	color: #fff;
 	font-family: 'Roboto', sans-serif;
 }
@@ -38,7 +38,8 @@ th {
 	padding-bottom: 5px;
 	position: sticky;
 	top: 0px;
-	background-color: #555;
+	background-color: #404047;
+	z-index: 999;
 }
 
 #key {
@@ -63,7 +64,7 @@ th {
 
 .icon {
 	color: #000;
-	font-family: 'Karla', sans-serif;
+	font-family: 'Yuji Mai', sans-serif;
 }
 
 .s5 {
@@ -72,6 +73,7 @@ th {
 
 .t5 {
 	transform: translateY(-2px);
+	font-size: 25px;
 }
 
 .s4 {
@@ -79,7 +81,7 @@ th {
 }
 
 .t4 {
-	transform: translateY(-1px);
+	transform: translateY(-2px);
 }
 
 .s3 {
@@ -88,6 +90,7 @@ th {
 
 .t3 {
 	transform: translateY(-1px);
+	font-size: 20px;
 }
 
 .s2 {
@@ -103,7 +106,7 @@ th {
 }
 
 .t1 {
-	transform: translateY(0px);
+	transform: translateY(-1px);
 }
 
 .s0 {
@@ -111,7 +114,7 @@ th {
 }
 
 .t0 {
-	transform: translateY(-1px);
+	transform: translateY(-2px);
 }
 
 .s-1 {
@@ -119,12 +122,12 @@ th {
 }
 
 .t-1 {
-	transform: translateY(0px);
+	transform: translateY(-3px);
 }
 
 .s-2 {
 }
 
 .t-2 {
-	transform: translateY(-1px);
+	transform: translateY(-2px);
 }
