@@ -1,0 +1,35 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>UFO 50 Bingo Helper</title>
+    <link rel="stylesheet" href="./ufo50.css">
+    <link rel="icon" href="./favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Playwrite+GB+S:ital,wght@0,100..400;1,100..400&family=Playwrite+IE:wght@100..400&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <main>
+        <table id="games-info">
+          <thead>
+            <tr>
+              <th scope='col'><button type="button" onclick="sortGames('number', false)">Number</button></th>
+              <th scope='col'><button type="button" onclick="sortGames('name', false)">Name</button></th>
+              <th scope='col'><button type="button" onclick="sortGames('levels', true)">Levels</button></th>
+              <th scope='col'><button type="button" onclick="sortGames('bosses', true)">Bosses</button></th>
+              <th scope='col'><button type="button" onclick="sortGames('goldcherry', true)">Gold/Cherry</button></th>
+              <th scope='col'><button type="button" onclick="sortGames('gift', true)">Gift</button></th>
+            </tr>
+          </thead>
+          <tbody>
+          </tbody>
+        </table>
+    </main>
+    <script src="ufo50.js"></script>
+  </body>
+</html>
