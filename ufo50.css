@@ -1,11 +1,15 @@
 html {
-	background-color: #666;
+	background-color: #555;
 	color: #fff;
 	font-family: 'Roboto', sans-serif;
 }
 
 body{
 	margin: 0px;
+}
+
+a {
+	color: #fff;
 }
 
 table {
@@ -35,6 +39,13 @@ th {
 	position: sticky;
 	top: 0px;
 	background-color: #555;
+}
+
+#key {
+	position: fixed;
+	top: 0px;
+	left: 700px;
+	width: 300px;
 }
 
 .cell {
@@ -87,7 +98,7 @@ th {
 }
 
 .s-1 {
-	background-color: #f5f;
+	background-color: #a6f;
 	color: #000;
 	font-family: sans-serif;
 }
