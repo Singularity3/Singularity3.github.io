@@ -4,7 +4,7 @@ html {
 	font-family: 'Roboto', sans-serif;
 }
 
-body{
+body {
 	margin: 0px;
 }
 
@@ -41,7 +41,7 @@ th {
 	background-color: #555;
 }
 
-#key {
+# key {
 	position: fixed;
 	top: 0px;
 	left: 700px;
